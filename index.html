@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernadium · Tools you can check for yourself</title>
+<meta name="description" content="Kernadium builds open-source software. Its first project is Kamerton: one neural network design in 13 engines, checked against one reference.">
+<link rel="canonical" href="https://kernadium.dev/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0d12">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fa">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kernadium.dev/">
+<meta property="og:title" content="Kernadium · Tools you can check for yourself">
+<meta property="og:description" content="Open-source software. First project: Kamerton, one neural network design in 13 engines, checked against one reference.">
+<meta property="og:image" content="https://kernadium.dev/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Kernadium logo with the words: Independent open-source software. Tools you can check for yourself.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Inter"; src: url("fonts/inter-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* Brand colours from the logo: dark #11151C, blue #6486FF, white #FFFFFF */
+:root {
+  --bg: #0a0d12;
+  --surface: #11151c;
+  --surface-2: #161b25;
+  --fg: #f3f5f9;
+  --fg-muted: #a7afbe;
+  --fg-subtle: #7f889a;
+  --border: rgb(255 255 255 / .08);
+  --border-strong: rgb(255 255 255 / .15);
+  --blue: #6486ff;
+  --blue-text: #8fa6ff;
+  --blue-soft: rgb(100 134 255 / .14);
+  --blue-line: rgb(100 134 255 / .30);
+  --ring: #6486ff;
+  --gradient: linear-gradient(100deg, #4f6ff0 0%, #6486ff 45%, #b4c3ff 100%);
+  --gradient-text: linear-gradient(100deg, #b8c6ff 0%, #7f99ff 45%, #dbe2ff 100%);
+  --header-bg: rgb(10 13 18 / .62);
+  --card-top: rgb(22 27 37 / .94);
+  --card-bottom: rgb(17 21 28 / .94);
+  --next-top: rgb(19 23 31 / .72);
+  --next-bottom: rgb(15 18 24 / .72);
+  --wash: rgb(255 255 255 / .035);
+  --wash-strong: rgb(255 255 255 / .07);
+  --panel: rgb(255 255 255 / .035);
+  --grid-line: rgb(255 255 255 / .045);
+  --aurora-1: #3f63f2;
+  --aurora-2: #6486ff;
+  --aurora-3: #9db1ff;
+  --aurora-opacity: .5;
+  --btn-bg: #f3f5f9;
+  --btn-fg: #11151c;
+  --btn-shadow: rgb(100 134 255 / .55);
+  --tile-glow: rgb(100 134 255 / .45);
+  --tile-ring: rgb(255 255 255 / .09);
+  --wave-a: #a9bbff;
+  --wave-b: #6486ff;
+  --wave-c: #c5d1ff;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --radius: 20px;
+  --max: 1120px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f7fa;
+    --surface: #ffffff;
+    --surface-2: #eef1f7;
+    --fg: #11151c;
+    --fg-muted: #4a5364;
+    --fg-subtle: #697285;
+    --border: rgb(17 21 28 / .09);
+    --border-strong: rgb(17 21 28 / .16);
+    --blue: #4f72f5;
+    --blue-text: #3555db;
+    --blue-soft: rgb(100 134 255 / .12);
+    --blue-line: rgb(79 114 245 / .30);
+    --ring: #3555db;
+    --gradient: linear-gradient(100deg, #3555db 0%, #6486ff 50%, #9fb3ff 100%);
+    --gradient-text: linear-gradient(100deg, #2a47c9 0%, #5577f8 50%, #3555db 100%);
+    --header-bg: rgb(246 247 250 / .72);
+    --card-top: rgb(255 255 255 / .96);
+    --card-bottom: rgb(250 251 253 / .96);
+    --next-top: rgb(255 255 255 / .6);
+    --next-bottom: rgb(246 247 250 / .6);
+    --wash: rgb(17 21 28 / .025);
+    --wash-strong: rgb(17 21 28 / .055);
+    --panel: rgb(255 255 255 / .78);
+    --grid-line: rgb(17 21 28 / .05);
+    --aurora-1: #8aa2ff;
+    --aurora-2: #b3c3ff;
+    --aurora-3: #d6defe;
+    --aurora-opacity: .55;
+    --btn-bg: #11151c;
+    --btn-fg: #ffffff;
+    --btn-shadow: rgb(53 85 219 / .38);
+    --tile-glow: rgb(100 134 255 / .35);
+    --tile-ring: rgb(17 21 28 / .06);
+    --wave-a: #3555db;
+    --wave-b: #6486ff;
+    --wave-c: #9fb3ff;
+    color-scheme: light;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+  font-family: var(--font-sans); font-size: 16px; line-height: 1.6;
+  font-feature-settings: "cv11", "ss01", "ss03"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+img { display: block; }
+::selection { background: rgb(100 134 255 / .32); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 8px; }
+
+.skip { position: absolute; left: 16px; top: -48px; padding: 8px 14px; border-radius: 10px; background: var(--fg); color: var(--bg); font-weight: 600; text-decoration: none; z-index: 10; transition: top .2s var(--ease-out); }
+.skip:focus { top: 12px; }
+
+/* Only one version of each two-colour logo shows: dark letters on light pages, white letters on dark pages */
+.on-light { display: none; }
+@media (prefers-color-scheme: light) { .on-dark { display: none; } .on-light { display: block; } }
+
+/* Backdrop: a slow aurora in the logo's blue and a fading grid */
+.backdrop { position: absolute; inset: 0 0 auto 0; height: 1000px; pointer-events: none; overflow: hidden; z-index: 0; }
+.aurora { position: absolute; border-radius: 50%; filter: blur(84px); opacity: var(--aurora-opacity); will-change: transform; }
+.aurora.a1 { width: 620px; height: 460px; left: 50%; top: -230px; margin-left: -560px; background: var(--aurora-1); animation: drift1 26s ease-in-out infinite alternate; }
+.aurora.a2 { width: 560px; height: 420px; left: 50%; top: -170px; margin-left: -20px; background: var(--aurora-2); opacity: calc(var(--aurora-opacity) * .8); animation: drift2 30s ease-in-out infinite alternate; }
+.aurora.a3 { width: 420px; height: 320px; left: 50%; top: -40px; margin-left: 260px; background: var(--aurora-3); opacity: calc(var(--aurora-opacity) * .45); animation: drift3 34s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(90px, 40px) scale(1.08); } }
+@keyframes drift2 { to { transform: translate(-80px, 60px) scale(.94); } }
+@keyframes drift3 { to { transform: translate(-60px, -30px) scale(1.12); } }
+.grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 0%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 0%, #000 35%, transparent 78%);
+}
+.fade { position: absolute; inset: auto 0 0 0; height: 260px; background: linear-gradient(to bottom, transparent, var(--bg)); }
+
+.wrap { position: relative; z-index: 1; width: 100%; max-width: var(--max); margin: 0 auto; padding-inline: clamp(20px, 5vw, 40px); }
+
+/* Header */
+header.top { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--border); background: var(--header-bg); -webkit-backdrop-filter: saturate(150%) blur(14px); backdrop-filter: saturate(150%) blur(14px); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+.brand { display: inline-flex; align-items: center; text-decoration: none; border-radius: 8px; }
+.brand img { height: 30px; width: auto; }
+.top nav { display: flex; align-items: center; gap: 6px; }
+.top nav a { text-decoration: none; color: var(--fg-muted); font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 10px; transition: color .2s var(--ease-out), background .2s var(--ease-out); }
+.top nav a:hover { color: var(--fg); background: var(--wash-strong); }
+.top nav a.gh { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); border: 1px solid var(--border-strong); }
+.top nav a.gh svg { width: 16px; height: 16px; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: clamp(32px, 6vw, 72px); padding-block: clamp(80px, 13vh, 140px) clamp(32px, 6vh, 72px); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--wash); color: var(--fg-muted); font-size: 13.5px; font-weight: 500; }
+.pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 10px var(--blue); }
+.pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--blue-line); animation: ping 2.4s var(--ease-out) infinite; }
+@keyframes ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+h1 { margin: 28px 0 0; font-size: clamp(2.45rem, 1.35rem + 4.1vw, 4.4rem); line-height: 1.04; letter-spacing: -0.045em; font-weight: 700; }
+h1 .grad { display: inline-block; }
+.grad { background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+.lead { margin: 26px 0 0; max-width: 56ch; font-size: clamp(1.06rem, .98rem + .4vw, 1.22rem); line-height: 1.65; color: var(--fg-muted); text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), background .2s var(--ease-out), border-color .2s var(--ease-out); }
+.btn svg { width: 16px; height: 16px; transition: transform .2s var(--ease-out); }
+.btn.primary { background: var(--btn-bg); color: var(--btn-fg); box-shadow: 0 10px 30px -10px var(--btn-shadow); }
+.btn.primary:hover { transform: translateY(-1px); box-shadow: 0 16px 40px -12px var(--btn-shadow); }
+.btn.primary:hover svg { transform: translateX(3px); }
+.btn.ghost { color: var(--fg); border: 1px solid var(--border-strong); background: var(--wash); }
+.btn.ghost:hover { background: var(--wash-strong); }
+
+/* The logo tile, shown large beside the headline */
+.mark { position: relative; justify-self: center; width: min(100%, 300px); aspect-ratio: 1; }
+.mark .halo { position: absolute; inset: 8%; border-radius: 28%; background: var(--blue); filter: blur(56px); opacity: .38; animation: breathe 7s ease-in-out infinite alternate; }
+.mark .tile { position: relative; width: 100%; height: auto; border-radius: 10%; transform: perspective(900px) rotateX(6deg) rotateY(-12deg) rotate(1.5deg); box-shadow: 0 0 0 1px var(--tile-ring), 0 40px 80px -30px var(--tile-glow), 0 18px 36px -18px rgb(0 0 0 / .55); animation: float 9s ease-in-out infinite alternate; }
+.mark .shine { position: absolute; inset: 0; border-radius: 10%; transform: perspective(900px) rotateX(6deg) rotateY(-12deg) rotate(1.5deg); background: linear-gradient(125deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / 0) 38%); pointer-events: none; animation: float 9s ease-in-out infinite alternate; }
+@keyframes float { from { translate: 0 -6px; } to { translate: 0 8px; } }
+@keyframes breathe { from { opacity: .28; transform: scale(.94); } to { opacity: .44; transform: scale(1.04); } }
+
+/* Sections */
+section { padding-block: clamp(40px, 7vh, 72px); }
+.label { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-subtle); margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.label::after { content: ""; height: 1px; flex: 1; background: linear-gradient(to right, var(--border-strong), transparent); }
+
+/* Project cards */
+.projects { display: grid; grid-template-columns: 1.65fr 1fr; gap: 20px; }
+.card { position: relative; border-radius: var(--radius); padding: 30px; background: linear-gradient(180deg, var(--card-top), var(--card-bottom)); border: 1px solid var(--border); overflow: hidden; isolation: isolate; transition: transform .25s var(--ease-out), border-color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--gradient); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s var(--ease-out); pointer-events: none; }
+.card.feature:hover { transform: translateY(-3px); box-shadow: 0 24px 60px -24px var(--btn-shadow); }
+.card.feature:hover::before { opacity: .9; }
+.card .glow { position: absolute; z-index: -1; width: 420px; height: 300px; right: -120px; top: -160px; border-radius: 50%; background: var(--blue-soft); filter: blur(60px); }
+.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--fg-muted); font-weight: 500; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+.pill.preview { color: var(--blue-text); background: var(--blue-soft); border: 1px solid var(--blue-line); }
+.card h3 { margin: 16px 0 0; font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; }
+.card p { margin: 12px 0 0; color: var(--fg-muted); font-size: 16.5px; line-height: 1.65; max-width: 52ch; text-wrap: pretty; }
+.define { margin-top: 14px !important; font-size: 14.5px !important; color: var(--fg-subtle) !important; }
+.define dfn { font-style: italic; color: var(--fg-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
+.chips li { font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-muted); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--wash); }
+.chips b { color: var(--fg); font-weight: 400; }
+.links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; }
+.links a { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none; color: var(--fg); }
+.links a svg { width: 16px; height: 16px; transition: transform .2s var(--ease-out); }
+.links a:hover svg { transform: translateX(3px); }
+.links a.quiet { color: var(--fg-muted); font-weight: 500; }
+.links a.quiet:hover { color: var(--fg); }
+.wave { display: block; width: calc(100% + 30px); height: 132px; margin: 28px -30px -30px 0; }
+.wave .wave-start { stop-color: var(--wave-a); }
+.wave .wave-middle { stop-color: var(--wave-b); }
+.wave .wave-end { stop-color: var(--wave-c); stop-opacity: .15; }
+.wave .w1 { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 2.6s .3s var(--ease-out) forwards; }
+.wave .w2 { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 3.2s .6s var(--ease-out) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.wave .strike { fill: var(--blue); animation: strike 2.6s .3s var(--ease-out) both; transform-origin: 4px 66px; }
+@keyframes strike { 0% { opacity: 0; transform: scale(.3); } 20% { opacity: 1; transform: scale(1.4); } 100% { opacity: 1; transform: scale(1); } }
+
+.card.next { display: flex; flex-direction: column; background: linear-gradient(180deg, var(--next-top), var(--next-bottom)); border: 1px dashed var(--border-strong); }
+.skeleton { margin-top: 28px; display: grid; gap: 10px; max-width: 320px; }
+.card.next .links { margin-top: auto; padding-top: 28px; }
+.skeleton span { display: block; height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--wash) 0%, var(--wash-strong) 40%, var(--wash) 80%); background-size: 220% 100%; animation: shimmer 2.8s ease-in-out infinite; }
+.skeleton span:nth-child(1) { width: 78%; } .skeleton span:nth-child(2) { width: 92%; animation-delay: .15s; } .skeleton span:nth-child(3) { width: 56%; animation-delay: .3s; }
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+
+/* Principles */
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.principle { padding: 26px; border-radius: 18px; border: 1px solid var(--border); background: var(--panel); }
+.icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--blue-soft); border: 1px solid var(--blue-line); color: var(--blue-text); }
+.icon svg { width: 20px; height: 20px; }
+.principle h3 { margin: 18px 0 0; font-size: 17px; letter-spacing: -0.015em; font-weight: 650; }
+.principle p { margin: 8px 0 0; color: var(--fg-muted); font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+
+/* Footer */
+footer { margin-top: clamp(40px, 8vh, 88px); border-top: 1px solid var(--border); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 28px 36px; color: var(--fg-subtle); font-size: 14px; }
+footer .brand img { height: 17px; opacity: .85; }
+footer a { color: var(--fg-muted); text-decoration: none; }
+footer a:hover { color: var(--fg); }
+.fine { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+/* Entrance */
+.rise { animation: rise .9s var(--ease-out) both; }
+.d1 { animation-delay: .05s; } .d2 { animation-delay: .14s; } .d3 { animation-delay: .23s; } .d4 { animation-delay: .32s; } .d5 { animation-delay: .4s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .mark { order: -1; justify-self: start; width: 132px; }
+  .mark .halo { filter: blur(34px); }
+  .projects { grid-template-columns: 1fr; }
+  .principles { grid-template-columns: 1fr; }
+  .card.next { min-height: 240px; }
+}
+@media (max-width: 560px) {
+  .top nav a.text { display: none; }
+  .brand img { height: 26px; }
+  .card { padding: 24px; }
+  .wave { width: calc(100% + 24px); margin: 24px -24px -24px 0; }
+  .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .wave .w1, .wave .w2 { stroke-dashoffset: 0; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+  <div class="grid"></div><div class="fade"></div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Kernadium, home">
+      <img class="on-dark" src="brand/name-beside-dark-page.svg" alt="Kernadium" width="147" height="30">
+      <img class="on-light" src="brand/name-beside-light-page.svg" alt="Kernadium" width="147" height="30">
+    </a>
+    <nav aria-label="Main">
+      <a class="text" href="#projects">Projects</a>
+      <a class="text" href="#principles">Principles</a>
+      <a class="gh" href="https://github.com/kernadium">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow rise d1"><span class="pulse" aria-hidden="true"></span>Independent open-source software</p>
+        <h1 id="title" class="rise d2">Tools you can <span class="grad">check for yourself.</span></h1>
+        <p class="lead rise d3">Kernadium builds software that is measured with care, explained in plain words, and checked before anything is claimed.</p>
+        <div class="cta rise d4">
+          <a class="btn primary" href="https://kamerton.kernadium.dev/">Explore Kamerton
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="btn ghost" href="https://github.com/kernadium">Follow on GitHub</a>
+        </div>
+      </div>
+      <div class="mark rise d5" aria-hidden="true">
+        <div class="halo"></div>
+        <img class="tile" src="brand/logo.svg" alt="" width="300" height="300">
+        <div class="shine"></div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="label">Projects</h2>
+      <div class="projects">
+        <article class="card feature" aria-labelledby="kamerton-title">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="kicker"><span>First project</span><span class="pill preview">Preview</span></div>
+          <h3 id="kamerton-title">Kamerton</h3>
+          <p>One neural network design, built in many languages and frameworks, explained number by number and checked against one reference.</p>
+          <p class="define"><dfn>kamerton</dfn> — Polish for tuning fork: it gives the one note every instrument is tuned to.</p>
+          <ul class="chips" aria-label="At a glance">
+            <li><b>13</b> engines</li>
+            <li><b>6</b> language families</li>
+            <li><b>1</b> reference</li>
+          </ul>
+          <div class="links">
+            <a href="https://kamerton.kernadium.dev/">Open the site
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a class="quiet" href="https://github.com/kernadium/kamerton">Source code</a>
+          </div>
+          <svg class="wave" viewBox="0 0 640 132" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="wg" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" class="wave-start" stop-color="#a9bbff"/>
+                <stop offset=".5" class="wave-middle" stop-color="#6486ff"/>
+                <stop offset="1" class="wave-end" stop-color="#c5d1ff" stop-opacity=".15"/>
+              </linearGradient>
+            </defs>
+            <path class="w2" pathLength="100" d="M 0,44.5 L2,40.7 L4,39.1 L6,39.6 L8,42.2 L10,46.8 L12,52.8 L14,59.7 L16,67.1 L18,74.3 L20,80.7 L22,85.8 L24,89.2 L26,90.8 L28,90.3 L30,87.8 L32,83.7 L34,78.2 L36,71.7 L38,65.0 L40,58.4 L42,52.5 L44,47.8 L46,44.6 L48,43.2 L50,43.7 L52,45.9 L54,49.8 L56,54.8 L58,60.7 L60,66.9 L62,73.0 L64,78.4 L66,82.7 L68,85.6 L70,86.9 L72,86.5 L74,84.4 L76,80.9 L78,76.3 L80,70.9 L82,65.1 L84,59.6 L86,54.6 L88,50.6 L90,48.0 L92,46.8 L94,47.2 L96,49.1 L98,52.3 L100,56.6 L102,61.5 L104,66.8 L106,71.9 L108,76.5 L110,80.1 L112,82.6 L114,83.7 L116,83.3 L118,81.6 L120,78.6 L122,74.7 L124,70.1 L126,65.3 L128,60.6 L130,56.4 L132,53.0 L134,50.8 L136,49.8 L138,50.1 L140,51.7 L142,54.4 L144,58.0 L146,62.2 L148,66.7 L150,71.0 L152,74.8 L154,77.9 L156,80.0 L158,80.9 L160,80.6 L162,79.1 L164,76.6 L166,73.3 L168,69.5 L170,65.4 L172,61.4 L174,57.9 L176,55.1 L178,53.1 L180,52.3 L182,52.6 L184,53.9 L186,56.2 L188,59.3 L190,62.8 L192,66.6 L194,70.2 L196,73.5 L198,76.1 L200,77.8 L202,78.6 L204,78.3 L206,77.1 L208,75.0 L210,72.2 L212,68.9 L214,65.5 L216,62.1 L218,59.1 L220,56.8 L222,55.1 L224,54.4 L226,54.7 L228,55.8 L230,57.7 L232,60.3 L234,63.3 L236,66.5 L238,69.6 L240,72.3 L242,74.5 L244,76.0 L246,76.6 L248,76.4 L250,75.4 L252,73.6 L254,71.2 L256,68.5 L258,65.6 L260,62.7 L262,60.2 L264,58.2 L266,56.8 L268,56.2 L270,56.4 L272,57.4 L274,59.0 L276,61.2 L278,63.7 L280,66.4 L282,69.0 L284,71.3 L286,73.2 L288,74.4 L290,75.0 L292,74.8 L294,73.9 L296,72.4 L298,70.4 L300,68.1 L302,65.6 L304,63.2 L306,61.1 L308,59.4 L310,58.3 L312,57.8 L314,57.9 L316,58.7 L318,60.1 L320,62.0 L322,64.1 L324,66.3 L326,68.5 L328,70.5 L330,72.1 L332,73.1 L334,73.6 L336,73.4 L338,72.7 L340,71.4 L342,69.7 L344,67.8 L346,65.7 L348,63.7 L350,61.9 L352,60.4 L354,59.5 L356,59.0 L358,59.2 L360,59.9 L362,61.0 L364,62.6 L366,64.4 L368,66.3 L370,68.1 L372,69.8 L374,71.1 L376,72.0 L378,72.4 L380,72.3 L382,71.6 L384,70.6 L386,69.1 L388,67.5 L390,65.7 L392,64.0 L394,62.5 L396,61.3 L398,60.5 L400,60.1 L402,60.2 L404,60.8 L406,61.8 L408,63.1 L410,64.6 L412,66.2 L414,67.8 L416,69.2 L418,70.3 L420,71.1 L422,71.4 L424,71.3 L426,70.8 L428,69.9 L430,68.7 L432,67.3 L434,65.8 L436,64.3 L438,63.1 L440,62.0 L442,61.3 L444,61.0 L446,61.1 L448,61.6 L450,62.5 L452,63.6 L454,64.8 L456,66.2 L458,67.5 L460,68.7 L462,69.6 L464,70.3 L466,70.6 L468,70.5 L470,70.0 L472,69.3 L474,68.2 L476,67.1 L478,65.8 L480,64.6 L482,63.5 L484,62.7 L486,62.1 L488,61.8 L490,61.9 L492,62.3 L494,63.0 L496,63.9 L498,65.0 L500,66.2 L502,67.3 L504,68.3 L506,69.1 L508,69.6 L510,69.8 L512,69.8 L514,69.4 L516,68.7 L518,67.9 L520,66.9 L522,65.8 L524,64.8 L526,63.9 L528,63.2 L530,62.7 L532,62.5 L534,62.5 L536,62.9 L538,63.5 L540,64.3 L542,65.2 L544,66.1 L546,67.1 L548,67.9 L550,68.6 L552,69.0 L554,69.2 L556,69.2 L558,68.9 L560,68.3 L562,67.6 L564,66.8 L566,65.9 L568,65.0 L570,64.2 L572,63.6 L574,63.2 L576,63.0 L578,63.1 L580,63.4 L582,63.9 L584,64.5 L586,65.3 L588,66.1 L590,66.9 L592,67.6 L594,68.2 L596,68.6 L598,68.7 L600,68.7 L602,68.4 L604,68.0 L606,67.3 L608,66.6 L610,65.9 L612,65.2 L614,64.5 L616,64.0 L618,63.6 L620,63.5 L622,63.5 L624,63.8 L626,64.2 L628,64.8 L630,65.4 L632,66.1 L634,66.8 L636,67.4 L638,67.9 L640,68.2" fill="none" stroke="url(#wg)" stroke-width="1.2" stroke-opacity=".45"/>
+            <path class="w1" pathLength="100" d="M 0,66.0 L2,52.0 L4,39.5 L6,29.3 L8,22.2 L10,18.8 L12,19.3 L14,23.5 L16,31.0 L18,41.2 L20,53.2 L22,66.0 L24,78.6 L26,89.9 L28,99.1 L30,105.4 L32,108.5 L34,108.1 L36,104.3 L38,97.5 L40,88.3 L42,77.5 L44,66.0 L46,54.7 L48,44.5 L50,36.2 L52,30.5 L54,27.7 L56,28.1 L58,31.5 L60,37.6 L62,45.9 L64,55.6 L66,66.0 L68,76.2 L70,85.4 L72,92.8 L74,98.0 L76,100.5 L78,100.1 L80,97.1 L82,91.6 L84,84.1 L86,75.4 L88,66.0 L90,56.8 L92,48.6 L94,41.8 L96,37.2 L98,35.0 L100,35.3 L102,38.0 L104,43.0 L106,49.7 L108,57.6 L110,66.0 L112,74.3 L114,81.7 L116,87.7 L118,91.9 L120,93.9 L122,93.7 L124,91.2 L126,86.7 L128,80.7 L130,73.6 L132,66.0 L134,58.6 L136,51.9 L138,46.4 L140,42.6 L142,40.8 L144,41.1 L146,43.3 L148,47.3 L150,52.8 L152,59.2 L154,66.0 L156,72.7 L158,78.7 L160,83.6 L162,87.0 L164,88.7 L166,88.5 L168,86.4 L170,82.8 L172,77.9 L174,72.2 L176,66.0 L178,60.0 L180,54.5 L182,50.1 L184,47.1 L186,45.6 L188,45.8 L190,47.6 L192,50.9 L194,55.3 L196,60.5 L198,66.0 L200,71.4 L202,76.3 L204,80.3 L206,83.1 L208,84.4 L210,84.2 L212,82.6 L214,79.6 L216,75.7 L218,71.0 L220,66.0 L222,61.1 L224,56.7 L226,53.1 L228,50.6 L230,49.4 L232,49.6 L234,51.1 L236,53.7 L238,57.3 L240,61.5 L242,66.0 L244,70.4 L246,74.4 L248,77.6 L250,79.8 L252,80.9 L254,80.8 L256,79.4 L258,77.1 L260,73.8 L262,70.0 L264,66.0 L266,62.0 L268,58.5 L270,55.6 L272,53.5 L274,52.6 L276,52.7 L278,53.9 L280,56.0 L282,58.9 L284,62.4 L286,66.0 L288,69.6 L290,72.8 L292,75.4 L294,77.2 L296,78.1 L298,78.0 L300,76.9 L302,75.0 L304,72.4 L306,69.3 L308,66.0 L310,62.8 L312,59.9 L314,57.5 L316,55.9 L318,55.1 L320,55.2 L322,56.2 L324,57.9 L326,60.3 L328,63.0 L330,66.0 L332,68.9 L334,71.5 L336,73.6 L338,75.1 L340,75.8 L342,75.7 L344,74.8 L346,73.3 L348,71.2 L350,68.7 L352,66.0 L354,63.4 L356,61.0 L358,59.1 L360,57.8 L362,57.2 L364,57.3 L366,58.0 L368,59.4 L370,61.4 L372,63.6 L374,66.0 L376,68.4 L378,70.5 L380,72.2 L382,73.4 L384,74.0 L386,73.9 L388,73.2 L390,71.9 L392,70.2 L394,68.2 L396,66.0 L398,63.9 L400,62.0 L402,60.4 L404,59.4 L406,58.8 L408,58.9 L410,59.5 L412,60.7 L414,62.2 L416,64.1 L418,66.0 L420,67.9 L422,69.6 L424,71.0 L426,72.0 L428,72.4 L430,72.4 L432,71.8 L434,70.8 L436,69.4 L438,67.7 L440,66.0 L442,64.3 L444,62.7 L446,61.5 L448,60.6 L450,60.2 L452,60.2 L454,60.8 L456,61.7 L458,62.9 L460,64.4 L462,66.0 L464,67.5 L466,68.9 L468,70.1 L470,70.9 L472,71.2 L474,71.2 L476,70.7 L478,69.9 L480,68.7 L482,67.4 L484,66.0 L486,64.6 L488,63.4 L490,62.3 L492,61.6 L494,61.3 L496,61.3 L498,61.8 L500,62.5 L502,63.5 L504,64.7 L506,66.0 L508,67.3 L510,68.4 L512,69.3 L514,69.9 L516,70.2 L518,70.2 L520,69.8 L522,69.1 L524,68.2 L526,67.2 L528,66.0 L530,64.9 L532,63.9 L534,63.0 L536,62.5 L538,62.2 L540,62.2 L542,62.6 L544,63.2 L546,64.0 L548,65.0 L550,66.0 L552,67.0 L554,67.9 L556,68.7 L558,69.2 L560,69.4 L562,69.4 L564,69.1 L566,68.6 L568,67.8 L570,66.9 L572,66.0 L574,65.1 L576,64.3 L578,63.6 L580,63.1 L582,62.9 L584,62.9 L586,63.2 L588,63.7 L590,64.4 L592,65.2 L594,66.0 L596,66.8 L598,67.6 L600,68.2 L602,68.6 L604,68.8 L606,68.8 L608,68.5 L610,68.1 L612,67.5 L614,66.8 L616,66.0 L618,65.3 L620,64.6 L622,64.0 L624,63.7 L626,63.5 L628,63.5 L630,63.7 L632,64.1 L634,64.7 L636,65.3 L638,66.0 L640,66.7" fill="none" stroke="url(#wg)" stroke-width="2"/>
+            <circle class="strike" cx="4" cy="66" r="4" fill="#8fa6ff"/>
+          </svg>
+        </article>
+
+        <article class="card next" aria-labelledby="next-title">
+          <div class="kicker"><span>Next project</span></div>
+          <h3 id="next-title">In the workshop</h3>
+          <p>More projects are being built now. Each one appears here when it is ready, and not before.</p>
+          <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="links"><a class="quiet" href="https://github.com/kernadium">Follow on GitHub</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="principles" aria-labelledby="principles-title">
+      <h2 id="principles-title" class="label">Principles</h2>
+      <div class="principles">
+        <div class="principle">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <h3>Checked, not claimed</h3>
+          <p>Results are compared with a reference, and the comparison is part of the code. What is not checked yet is marked.</p>
+        </div>
+        <div class="principle">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></span>
+          <h3>Explained in plain words</h3>
+          <p>Written so a curious newcomer can follow every step, and an expert can check every number.</p>
+        </div>
+        <div class="principle">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+          <h3>Open to rerun</h3>
+          <p>The code, the checks and the reference answers are public, so you can run the checks yourself.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Kernadium, home">
+      <img class="on-dark" src="brand/name-dark-page.svg" alt="Kernadium" width="114" height="17">
+      <img class="on-light" src="brand/name-light-page.svg" alt="Kernadium" width="114" height="17">
+    </a>
+    <div class="fine">
+      <span>Kernadium is run by Krzysztof Rajda.</span>
+      <span>Fonts: Inter and JetBrains Mono, SIL Open Font License 1.1</span>
+      <span>No cookies, no scripts</span>
+      <a href="https://github.com/kernadium">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
